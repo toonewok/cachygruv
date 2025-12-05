@@ -89,9 +89,9 @@ if [ "$locktog" = "y" ]; then
 	echo "$varpw" | sudo -S tee /etc/systemd/system/getty@tty1.service.d/override.conf >/dev/null <<< "$gettytext"
 	cp ~/$ricename/.zshrc ~/
 	echo "$zshtext" >> ~/.zshrc
-	echo "deleting sddm vim and dolphin"
+	echo "deleting sddm and dolphin"
 	echo ""
-	echo "$varpw" | sudo -S pacman -R sddm vim dolphin --noconfirm
+	echo "$varpw" | sudo -S pacman -R sddm dolphin --noconfirm
 	rm -rf ~/$ricename
 	echo "done.....system rebooting.....godspeed $USER.....godspeed"
 	sleep 1
