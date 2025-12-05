@@ -1,0 +1,14 @@
+configuration {
+	modi: "drun";
+	display-drun: "";
+	display-filebrowser: " ";
+	display-run: " ";
+	display-window: " ";
+	drun-display-format: "{name}";
+	show-icons: false;
+
+
+
+}
+
+@theme "~/.config/rofi/themes/sharp/ronin.rasi"

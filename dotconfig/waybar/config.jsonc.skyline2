@@ -1,0 +1,128 @@
+[
+// Feb 19, 2025
+// Redoing rice again lmao
+
+//--------------------------------------------
+// main monitor bar options
+//--------------------------------------------
+
+{
+	"include": "~/.config/waybar/modules.jsonc",
+	"output":"DP-3",
+	//"layer": "top",
+	"position": "right",
+	"mod":"dock",
+	"width":50,
+	"spacing": 4,
+	"margin-right": 1,
+	"margin-left": 0,
+	"margin-top": 20,
+	"margin-bottom": 20,
+
+//--------------------------------------------
+// module layout
+//--------------------------------------------
+	"modules-left":
+	[
+		"custom/power",
+		"group/misc"
+		
+
+			
+	],
+	"modules-center":
+	[	
+		"group/media",
+		"custom/spotify-out"
+	],
+	"modules-right":
+	[	
+		"group/soft",
+		"group/vertclock"
+	],
+	"group/vertclock":
+	{
+		"orientation":"vertical",
+		"modules": [
+		"clock#verta",
+		"clock#vertb"
+		]
+	},
+	"group/soft":
+	{
+		"orientation":"vertical",
+		"modules":[
+			"custom/steam",
+			"custom/spotify",
+			"custom/firefox",
+			"custom/calc",
+			"custom/filebrowser"
+				
+		]
+	},
+
+	"group/media":
+	{
+		"orientation":"vertical",
+		"drawer": {
+		"transition-duration": 500,
+		"children-class": "not-power",
+		"transition-left-to-right": false
+		},
+		
+		"modules":[
+			"custom/musiclogo",
+			"custom/pp",
+			"custom/prev",
+			"custom/next"
+
+		]
+	},
+
+	"group/misc":
+	{	
+		"rotate":90,
+		"orientation":"vertical",
+		"drawer":{
+				"transition-duration": 500,
+				"children-class": "not-power",
+				"transition-left-to-right": false
+			},
+			"modules":["custom/trayic", "tray" ]
+	},
+
+	"group/pwr":
+	{
+		"position": "right",
+		"orientation": "vertical",
+		"drawer": {
+			"transition-duration": 500,
+			"children-class": "not-power",
+			"transition-left-to-right": false
+			  },
+	"modules":["custom/power","custom/reboot"]
+	}
+
+
+
+},
+
+
+{
+	"include": "~/.config/waybar/modules.jsonc",
+	"output":"DP-4",
+	//"layer": "top",
+	"position": "bottom",
+	"mod":"dock",
+	"spacing": 0,
+	
+	"modules-center":
+	[
+		"clock#long"
+
+	]
+
+
+}
+
+]

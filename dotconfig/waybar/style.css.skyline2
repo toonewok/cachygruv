@@ -1,0 +1,72 @@
+* {
+	font-family: ShureTechMono Nerd Font;
+
+  }
+
+  window#waybar {
+  	background-color: transparent;
+	border: 2px;
+	border-radius: 2px;
+  }
+
+#workspaces {
+
+
+
+
+
+}
+
+#workspaces button {
+
+
+
+}
+
+#workspaces button.active {
+
+}
+
+#workspaces button:hover {
+
+}
+
+#custom-musiclogo{
+	padding: 1em;
+}
+
+#custom-power{
+	color: #b21d24;
+	font-size:36px;
+}
+
+#group-media{
+
+}
+
+
+.modules-left{
+	font-size: 24px;
+	color: #bec1bf;
+	border: 0px;
+	border-radius: 4px;
+	opacity: 0.8;
+}
+
+.modules-center{
+	font-size: 20px;
+	color: #bec1bf;
+	border: 0px;
+	border-radius: 4px;
+	opacity: 0.8;
+}
+.modules-right{
+	font-size: 48px;
+	color: #bec1bf;
+	border: 0px;
+	border-radius: 4px;
+
+	opacity: 0.8;
+}
+
+

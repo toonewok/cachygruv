@@ -1,0 +1,148 @@
+* {
+	font-family: Terminess Nerd Font;
+	font-size: 24px;
+  }
+
+  window#waybar {
+  	background-color:transparent;
+  }
+
+#cpu {
+	padding-left: 1em;
+	padding-right: 1em;
+}
+#memory {
+	padding-right: 1em;
+}
+#disk {
+	padding-right: 1em;
+}
+
+#custom-pp{
+font-size: 28px;
+padding: 0 5px 0 10px;
+}
+
+#custom-prev{
+font-size: 24px;
+padding: 1px 5px 0 5px;
+}
+
+#custom-next{
+font-size: 24px;
+padding: 1px 5px 0 5px;
+}
+
+#custom-spotifylogo{
+font-size: 24px;
+padding: 0px 5px 0px 10px;
+margin-right: 10px;
+}
+#clock-long{
+color: #c5c8c6;
+}
+#custom-rofisearch{
+font-size: 24px;
+padding: 0px 13px 0px 5px;
+margin-left: 3px;
+margin-right: 3px;
+}
+
+#custom-spotify{
+padding: 0 10px 0 10px;
+}
+
+#custom-power{
+padding: 0 13px 0 10px;
+}
+
+
+#custom-quit{
+padding: 0 13px 0 10px;
+}
+
+#custom-lock{
+padding: 0 13px 0 10px;
+}
+
+#custom-reboot{
+padding: 0 13px 0 10px;
+}
+
+#workspaces button{
+	font-family: Tinos Nerd Font;
+	padding: 0px 3px 0px 3px;
+}
+#workspaces button:hover{
+
+}
+
+
+
+#custom-sep{
+	margin-top: 2px;
+	color: rgba(89,89,89,0.67);
+	padding: 0px 2px 0px 2px;
+}
+
+#custom-trayic{
+	margin-top: 3px;
+	color: #c5c8c6;
+	padding-left: 4px;
+
+}
+
+#tray{
+
+	margin-left: 4px;
+	margin-right: 4px;
+}
+
+#network{
+	color: #c5c8c6;
+	margin-top: 2px;	
+	margin-right: 1em;
+	margin-left: 1em;
+}
+
+#clock{
+	margin-top: 2px;
+}
+
+#pulseaudio{
+	padding-left: 4px;
+	margin-top: 2px;
+}
+
+.modules-left{
+	font-family: JetBrainsMonoNl NF;
+	/*background-color: rgba(24,26,27,0.8);*/
+	background-color: transparent;
+	opacity: 0.7;
+	color: #c5c8c6;
+	border-radius: 8px;
+	/*border: 3px solid rgba(89,89,89,0.67);*/
+	
+}
+
+.modules-center{
+	font-size: 20px;	
+	background-color: transparent;
+	padding: 5px 20px 5px 20px;
+	opacity: 0.7;
+	color: #FFFFFF;
+
+	
+}
+
+.modules-right{
+	font-family: Terminess Nerd Font;
+	background-color: transparent;
+	/*background-color: rgba(24,26,27,0.8);*/
+	opacity: 0.7;
+	color: #c5c8c6;
+	border-radius: 8px;
+	/*border: 3px solid rgba(89,89,89,0.67);*/
+	
+}
+

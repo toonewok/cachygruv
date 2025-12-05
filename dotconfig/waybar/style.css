@@ -1,0 +1,115 @@
+* {
+	font-family: JetBrainsMono Nerd Font;
+
+  }
+
+  window#waybar {
+  	background-color: transparent;
+	border: 2px;
+	border-radius: 2px;
+  }
+
+#workspaces {
+	
+
+}
+
+#workspaces button {
+	color:#ebdbb2;
+	margin-right:7px;
+
+
+}
+
+#workspaces button.active {
+	margin-right:9px;
+	color:#98971a;
+}
+
+#workspaces button:hover {
+	margin-right:7px;
+	color:#8ec07c;
+	background-color: transparent;
+}
+
+#custom-musiclogo{
+	padding: 1em;
+}
+#custom-sep{
+	color: #282828;
+
+}
+#custom-power{
+	color: #cc241d;
+	font-size:32px;
+	margin-right:7px;
+}
+
+#custom-pp{
+	color: #cc241d;
+}
+
+#custom-prev{
+	color: #d79921;
+}
+
+#custom-next{
+	color: #98971a;
+}
+#custom-osrs,
+#custom-trayic,
+#custom-calc,
+#custom-youtube,
+#custom-github,
+#custom-spotify,
+#custom-steam,
+#custom-firefox,
+#custom-blender,
+#custom-cad,
+#custom-filebrowser{
+	margin-right:7px;
+}
+#hyprland-window,
+#disk,
+#disk-nvme,
+#disk-ssd,
+#cpu,
+#memory,
+#network{
+	margin-right: 0.5em;
+	margin-left: 0.5em;
+	font-size: 20px;
+}
+
+.soft-group{
+	background-color: #000000;
+	margin-right:0px;
+
+}
+
+
+.modules-left{
+	font-size: 24px;
+	color: #ebdbb2;
+	border: 0px;
+	border-radius: 4px;
+	opacity: 0.8;
+}
+
+.modules-center{
+	font-size: 20px;
+	color: #ebdbb2;
+	border: 0px;
+	border-radius: 4px;
+	opacity: 0.8;
+}
+.modules-right{
+	font-size: 24px;
+	color: #ebdbb2;
+	border: 0px;
+	border-radius: 4px;
+
+	opacity: 0.8;
+}
+
+

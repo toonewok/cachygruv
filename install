@@ -1,44 +1,38 @@
 #!/bin/bash
-#this is a first attempt at creating a simple install script
-#	"install" is probably a bit generous, this will be ran after an arch install to setup a basic rice(hopefully)
 #
 #
+
+ricename=cachygruv
 
 echo Please enter your root/sudo password
 read -s varpw
-#echo \(debug\)Password entered: $varpw
+
 
 echo "$varpw" | sudo -S pacman -Syy
 
-#echo "$varpw" | sudo -S reflector --country "United States" --age 12 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+#installs extra base packages not included with cachy
+echo "$varpw" | sudo -S pacman -S --noconfirm --needed xclip hyprlock hyprpaper nvim rofi waybar zsh nwg-look nemo pavucontrol ttf-jetbrains-mono-nerd ttf-tinos-nerd spotify-launcher steam virt-manager keepassxc swayidle gimp alacritty calibre blender kicad inkscape qbittorrent prismlauncher obs-studio vlc shotcut
 
-#echo $"$varpw" | sudo -S pacman -Syy
-
-#read -p "DEBUG PAUSE...check did above mirror work?....press key to continue" -n1 -s
-
-
-echo "$varpw" | sudo -S pacman -S --noconfirm --needed fastfetch hyprlock hyprpaper nvim rofi waybar zsh nwg-look firefox nemo pulseaudio pavucontrol ttf-jetbrains-mono-nerd ttf-tinos-nerd kitty spotify-launcher python-gobject steam virt-manager keepassxc swayidle gimp alacritty mesa calibre blender kicad inkscape qbittorrent prismlauncher obs-studio vlc shotcut
-
+#installs ohmyzsh
 RUNZSH=no CHSH=no KEEPZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-#copies zsh theme
+
+#copies ohmyzsh theme
 cp ewk.zsh-theme ~/.oh-my-zsh/themes
 echo "$varpw" | sudo -S chsh -s "$(which zsh)" "$USER"
 
+#creates basic directories
 mkdir -p ~/Pictures
 mkdir -p ~/Documents
 mkdir -p ~/.icons
 mkdir -p ~/.themes
 mkdir -p ~/shellscripts
-mkdir -p ~/.local/share/applications
 
+#sets getty user for hyprlock auto login
 sed -i -e "s|<user>|$USER|g" hyprlockgetty
 
 
 tar -xzf doticons.tgz
 tar -xzf dotthemes.tgz
-#tar -xzf Pictures.tgz
-
-#read -p "DEBUG PAUSE...GO VERIFY TAR BALLS GOT EXTRACTED....press key to continue" -n1 -s
 
 
 rm *.tgz
@@ -47,14 +41,26 @@ zshtext=$(cat hyprlockzsh)
 gettytext=$(cat hyprlockgetty)
 nvimtext=$(cat nvim)
 
+#i want to be able to test this in a vm without it freaking out
+#so i need to be able to determine if im in a vm, i figure
+#the easiest way to do this is to just see if the monitor
+#is Virtual-1
+monname=$(hyprctl monitors all | sed '1!d' | grep Monitor | cut -d ' ' -f 2)
+if [ "$monname" = "Virtual-1" ]; then
+	echo "vm detected, modifying files as necessary"
+		cat dotconfig/hypr/hyprland.conf.vm > dotconfig/hypr/hyprland.conf
+		cat dotconfig/hypr/hyprpaper.conf.vm > dotconfig/hypr/hyprpaper.conf
+		cat dotconfig/waybar/config.jsonc.vm > dotconfig/waybar/config.jsonc
+else
+	echo "normal system detected, proceeding normally"
+fi
 
+#copies the files to their respective paths
 cp -r dotconfig/* ~/.config/
 cp -r doticons/* ~/.icons/
 cp -r dotthemes/* ~/.themes/
 cp -r Pictures/* ~/Pictures
 cp -r shellscripts/* ~/shellscripts/
-cp -r applications/* ~/.local/share/applications
-mv *.html ~/Documents
 
 #attempting to setup YAY
 cd ~/
@@ -63,17 +69,15 @@ git clone https://aur.archlinux.org/yay-bin.git && cd yay-bin && makepkg -s --no
 cd ~/
 rm -rf ~/yay-bin
 
-#installs vesktop and faugus
+#installs vesktop
 echo "$varpw" | yay -S --noconfirm --needed Vesktop
-#echo "$varpw" | yay -S --noconfirm --needed faugus-launcher
+
 #installs neovim plugins
 nvim +'PlugInstall --sync' +qa
 echo "$nvimtext" >> ~/.config/nvim/init.vim
 
-#echo "$varpw" | sudo -S ~/shellscripts/updatecleanup.sh
 
 
-#nvim +'PlugInstall --sync' +qa
 echo "Would like to have the system boot directly to hypr?(y/n)"
 read locktog
 
@@ -83,24 +87,32 @@ if [ "$locktog" = "y" ]; then
 	echo "$varpw" | sudo -S mkdir -p /etc/systemd/system/getty@tty1.service.d
 	echo "$varpw" | sudo touch /etc/systemd/system/getty@tty1.service.d/override.conf
 	echo "$varpw" | sudo -S tee /etc/systemd/system/getty@tty1.service.d/override.conf >/dev/null <<< "$gettytext"
-#	read -p "DEBUG PAUSE...check zshrc....press key to continue" -n1 -s
-	cp ~/gruvinstall/.zshrc ~/
-#	read -p "DEBUG PAUSE...check zshrc....press key to continue" -n1 -s
+	cp ~/$ricename/.zshrc ~/
 	echo "$zshtext" >> ~/.zshrc
-#	read -p "DEBUG PAUSE...check zshrc....press key to continue" -n1 -s
 	echo "deleting sddm vim and dolphin"
+	echo ""
 	echo "$varpw" | sudo -S pacman -R sddm vim dolphin --noconfirm
-	rm -rf ~/gruvinstall
-	echo "done...system rebooting in 5 seconds"
-	sleep 5
+	rm -rf ~/$ricename
+	echo "done.....system rebooting.....godspeed $USER.....godspeed"
+	sleep 1
+	echo 5
+	sleep 1
+	echo 4
+	sleep 1
+	echo 3
+	sleep 1
+	echo 2
+	sleep 1
+	echo 1
+	sleep 1
 	echo "$varpw" | sudo -S reboot
 
 else
 
-	cp ~/gruvinstall/.zshrc ~/
-	cp ~/gruvinstall/post_install ~/
+	cp ~/$ricename/.zshrc ~/
+	cp ~/$ricename/post_install ~/
 	echo done....check ~/post_install for instructions on how to bypass default login screen, the system will now reboot in 5 seconds
-	rm -rf ~/gruvinstall
+	rm -rf ~/$ricename
 	sleep 5
 	echo "$varpw" | sudo -S reboot
 
