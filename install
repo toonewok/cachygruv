@@ -11,7 +11,7 @@ read -s varpw
 echo "$varpw" | sudo -S pacman -Syy
 
 #installs extra base packages not included with cachy
-echo "$varpw" | sudo -S pacman -S --noconfirm --needed xclip hyprlock hyprpaper nvim rofi waybar zsh nwg-look nemo pavucontrol ttf-jetbrains-mono-nerd ttf-tinos-nerd spotify-launcher steam virt-manager keepassxc swayidle gimp alacritty calibre blender kicad inkscape qbittorrent prismlauncher obs-studio vlc shotcut
+echo "$varpw" | sudo -S pacman -S --noconfirm --needed xclip hyprlock hyprpaper nvim rofi waybar zsh nwg-look nemo pavucontrol ttf-jetbrains-mono-nerd ttf-tinos-nerd spotify-launcher steam virt-manager keepassxc swayidle gimp calibre blender kicad inkscape qbittorrent prismlauncher obs-studio vlc shotcut
 
 #installs ohmyzsh
 RUNZSH=no CHSH=no KEEPZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
@@ -39,7 +39,7 @@ rm *.tgz
 
 zshtext=$(cat hyprlockzsh)
 gettytext=$(cat hyprlockgetty)
-nvimtext=$(cat nvim)
+
 
 #i want to be able to test this in a vm without it freaking out
 #so i need to be able to determine if im in a vm, i figure
@@ -89,7 +89,7 @@ if [ "$locktog" = "y" ]; then
 	echo "$varpw" | sudo -S tee /etc/systemd/system/getty@tty1.service.d/override.conf >/dev/null <<< "$gettytext"
 	cp ~/$ricename/.zshrc ~/
 	echo "$zshtext" >> ~/.zshrc
-	echo "deleting sddm and dolphin"
+	echo "deleting unnecessary programs"
 	echo ""
 	echo "$varpw" | sudo -S pacman -R sddm dolphin --noconfirm
 	rm -rf ~/$ricename

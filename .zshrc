@@ -99,10 +99,7 @@ ssh-add ~/.ssh/id_ed25519 2>/dev/null
 
 
 
-###this is what executes your Hyprland, do not remove :) 
-if [[ "$(tty)" == "/dev/tty1" ]]; then
-    exec Hyprland &>/dev/null
-fi
+
 
 export PATH=$PATH:/home/bailey/.spicetify
 export XDG_CURRENT_DESKTOP=Hyprland
